@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindSpace — Smart Study Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">M</div><div><strong>MindSpace</strong><small>SMART STUDY COMPANION</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="tasks"><span>☑</span> My Tasks <b id="taskBadge">0</b></button>
+        <button class="nav-link" data-page="timer"><span>◷</span> Focus Timer</button>
+        <button class="nav-link" data-page="notes"><span>▤</span> My Notes</button>
+        <button class="nav-link" data-page="analytics"><span>▥</span> Analytics</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="mini-card"><div class="mini-icon">✦</div><strong>Stay focused.</strong><p>Small steps every day lead to big results.</p></div><div class="user-mini"><div class="avatar small" id="sideAvatar">ST</div><div><strong id="sideName">Student</strong><small>Student account</small></div></div></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <div><div class="eyebrow">YOUR PERSONAL STUDY SPACE</div><h1 id="pageTitle">Dashboard</h1></div>
+        <button class="profile-button" id="profileBtn" aria-label="Open profile"><span class="avatar" id="topAvatar">ST</span><span class="profile-name" id="topName">Student</span><span>⌄</span></button>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-banner"><div><span class="pill">✦ YOUR PROGRESS, YOUR PACE</span><h2>Welcome back, <span id="welcomeName">Student</span>! 👋</h2><p>Ready to make today count? Let’s get a little closer to your goals.</p></div><div class="banner-art">✧</div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon purple">✓</span></div><strong id="statCompleted">0</strong><small>Keep making progress</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Pending tasks</span><span class="stat-icon orange">◷</span></div><strong id="statPending">0</strong><small>One step at a time</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Focus minutes</span><span class="stat-icon blue">◎</span></div><strong id="statFocus">0</strong><small>Total focused time</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Notes saved</span><span class="stat-icon green">▤</span></div><strong id="statNotes">0</strong><small>Your ideas, collected</small></article>
+        </div>
+        <div class="two-column">
+          <article class="panel"><div class="panel-heading"><div><h3>Today’s tasks</h3><p>Your next steps</p></div><button class="text-button" data-go="tasks">View all →</button></div><div id="dashboardTasks" class="task-preview empty-state">No tasks yet. Add your first task.</div></article>
+          <article class="panel focus-panel"><div class="panel-heading"><div><h3>Focus session</h3><p>A little focus goes a long way</p></div><span class="live-dot">READY</span></div><div class="focus-summary"><div class="ring-small">◷</div><div><strong>25 min focus</strong><small>5 min short break · 15 min long break</small></div></div><button class="primary-button full" data-go="timer">Open focus timer</button></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-tasks">
+        <div class="section-intro"><div><span class="pill">STAY ORGANIZED</span><h2>My Tasks</h2><p>Break your study goals into manageable steps.</p></div></div>
+        <article class="panel">
+          <form id="taskForm" class="add-form"><input id="taskInput" type="text" placeholder="What do you need to do?" maxlength="100" required><select id="taskPriority"><option value="Normal">Normal</option><option value="High">High priority</option><option value="Low">Low priority</option></select><input id="taskDate" type="date" aria-label="Due date"><button class="primary-button" type="submit">＋ Add task</button></form>
+          <div class="filter-row"><div class="filter-tabs"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="pending">Pending</button><button class="filter" data-filter="completed">Completed</button></div><span id="taskCount" class="muted">0 tasks</span></div>
+          <div id="taskList" class="task-list empty-state">No tasks yet. Add one above to get started.</div>
+        </article>
+      </section>
+
+      <section class="page" id="page-timer">
+        <div class="section-intro"><div><span class="pill">DEEP WORK MODE</span><h2>Focus Timer</h2><p>Choose a session and give one task your attention.</p></div></div>
+        <div class="timer-layout">
+          <article class="panel timer-panel">
+            <div class="timer-modes"><button class="mode active" data-mode="focus">Focus</button><button class="mode" data-mode="short">Short break</button><button class="mode" data-mode="long">Long break</button></div>
+            <div class="timer-circle" id="timerCircle"><div class="timer-inner"><span id="timerLabel">FOCUS TIME</span><strong id="timerDisplay">25:00</strong><small id="timerHint">Stay present. You’ve got this.</small></div></div>
+            <div class="timer-controls"><button class="primary-button" id="startPause">▶ Start</button><button class="secondary-button" id="resetTimer">↺ Reset</button></div>
+            <div class="timer-settings"><label>Focus <select id="focusLength"><option value="25">25 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="50">50 min</option></select></label><label>Short break <select id="shortLength"><option value="5">5 min</option><option value="10">10 min</option></select></label><label>Long break <select id="longLength"><option value="15">15 min</option><option value="20">20 min</option><option value="30">30 min</option></select></label></div>
+          </article>
+          <article class="panel session-panel"><h3>Session guide</h3><div class="guide-step"><span>1</span><div><strong>Focus</strong><p>Work on one task without distractions.</p></div></div><div class="guide-step"><span>2</span><div><strong>Short break</strong><p>Take a short pause and recharge.</p></div></div><div class="guide-step"><span>3</span><div><strong>Long break</strong><p>After a few focus rounds, take a longer rest.</p></div></div><div class="session-count"><span>Completed focus sessions</span><strong id="sessionCount">0</strong></div><p class="muted tiny">Only completed focus time is added to your focus minutes.</p></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-notes">
+        <div class="section-intro"><div><span class="pill">SAVE YOUR IDEAS</span><h2>My Notes</h2><p>Keep useful thoughts and study notes in one place.</p></div></div>
+        <div class="notes-layout"><article class="panel note-editor"><h3>Create a note</h3><form id="noteForm"><input id="noteTitle" placeholder="Note title" maxlength="80" required><textarea id="noteBody" placeholder="Write your note here..." rows="7" required></textarea><button class="primary-button full" type="submit">＋ Save note</button></form></article><div id="notesGrid" class="notes-grid"></div></div>
+      </section>
+
+      <section class="page" id="page-analytics">
+        <div class="section-intro"><div><span class="pill">YOUR STUDY INSIGHTS</span><h2>Analytics</h2><p>See the progress you’re building, one session at a time.</p></div></div>
+        <div class="stats-grid analytics-stats"><article class="stat-card"><span>Tasks completed</span><strong id="analyticsCompleted">0</strong></article><article class="stat-card"><span>Completion rate</span><strong id="completionRate">0%</strong></article><article class="stat-card"><span>Focus minutes</span><strong id="analyticsFocus">0</strong></article></div>
+        <article class="panel chart-panel"><div class="panel-heading"><div><h3>Task progress</h3><p>Completed vs pending tasks</p></div></div><div class="progress-track"><div id="progressBar" class="progress-fill"></div></div><div class="chart-legend"><span><i class="legend-dot done"></i> Completed <b id="chartDone">0</b></span><span><i class="legend-dot pending"></i> Pending <b id="chartPending">0</b></span></div></article>
+      </section>
+
+      <footer class="footer">Made for better study sessions <span>✦</span> MindSpace</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="profileModal">
+    <div class="profile-modal panel">
+      <button class="modal-close" id="closeProfile">×</button>
+      <div class="avatar profile-avatar" id="profileAvatar">ST</div>
+      <h2 id="profileDisplayName">Student Profile</h2>
+      <p class="muted">MindSpace member</p>
+      <div class="profile-details">
+        <div><span>Full name</span><strong id="displayName">—</strong></div>
+        <div><span>Roll number</span><strong id="displayRoll">—</strong></div>
+        <div><span>Course</span><strong id="displayCourse">—</strong></div>
+        <div><span>Branch</span><strong id="displayBranch">—</strong></div>
+        <div><span>Semester</span><strong id="displaySemester">—</strong></div>
+        <div><span>Section</span><strong id="displaySection">—</strong></div>
+        <div><span>College</span><strong id="displayCollege">—</strong></div>
+      </div>
+      <div class="profile-actions"><button class="primary-button" id="editProfile">Edit profile</button><button class="secondary-button" id="switchProfile">Switch student</button></div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="setupModal">
+    <div class="profile-modal panel setup-card">
+      <div class="avatar profile-avatar">M</div>
+      <h2 id="setupTitle">Create your profile</h2>
+      <p class="muted">Enter your details to personalize MindSpace.</p>
+      <form id="profileForm" class="profile-form">
+        <input id="studentName" placeholder="Full name" maxlength="60" required>
+        <input id="studentRoll" placeholder="Roll number (unique)" maxlength="30" required>
+        <input id="studentCourse" placeholder="Course (e.g. B.Tech)" maxlength="50" required>
+        <input id="studentBranch" placeholder="Branch" maxlength="60" required>
+        <input id="studentSemester" placeholder="Semester (e.g. 3rd Semester)" maxlength="30" required>
+        <input id="studentSection" placeholder="Section" maxlength="20">
+        <input id="studentCollege" placeholder="College name" maxlength="80" required>
+        <div class="profile-actions"><button class="primary-button full" type="submit">Save profile</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
